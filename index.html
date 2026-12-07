@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+    <title>ParkEase | Smart Parking Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <span>ParkEase</span>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-label">WORKSPACE</p>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#activeParking" class="nav-link">Active Parking</a>
+            <a href="#history" class="nav-link">Parking History</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-card">
+                <div class="sidebar-card-icon">P</div>
+                <p>Every parking session, organized in one place.</p>
+            </div>
+            <p class="sidebar-footer">PARKEASE © 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PARKING MANAGEMENT</p>
+                <h1>Parking Dashboard</h1>
+                <p class="welcome-text">Track your vehicles, parking sessions and expenses.</p>
+            </div>
+
+            <button class="primary-btn" id="addParkingBtn">
+                + New Parking
+            </button>
+        </header>
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats-grid" id="dashboard">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Active Sessions</span>
+                    <span class="stat-icon purple">P</span>
+                </div>
+                <h2 id="activeCount">0</h2>
+                <p>Currently parked vehicles</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Sessions</span>
+                    <span class="stat-icon blue">T</span>
+                </div>
+                <h2 id="totalCount">0</h2>
+                <p>All parking records</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Expenses</span>
+                    <span class="stat-icon green">₹</span>
+                </div>
+                <h2 id="totalExpenses">₹0</h2>
+                <p>Completed parking charges</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Today's Sessions</span>
+                    <span class="stat-icon orange">D</span>
+                </div>
+                <h2 id="todayCount">0</h2>
+                <p>Parking entries today</p>
+            </article>
+
+        </section>
+
+        <!-- Active Parking -->
+
+        <section class="panel" id="activeParking">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">LIVE OVERVIEW</p>
+                    <h2>Active Parking</h2>
+                </div>
+                <span class="count-badge" id="activeBadge">0 active</span>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="Search vehicle number or location...">
+
+                <select id="vehicleFilter">
+                    <option value="all">All Vehicles</option>
+                    <option value="Car">Car</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Scooter">Scooter</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="locationFilter">
+                    <option value="all">All Locations</option>
+                </select>
+            </div>
+
+            <div class="parking-list" id="activeList">
+                <div class="empty-state">
+                    <h3>No active parking</h3>
+                    <p>Start a new parking session to see it here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Expense Summary -->
+
+        <section class="summary-grid">
+
+            <div class="panel expense-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SPENDING OVERVIEW</p>
+                        <h2>Parking Expenses</h2>
+                    </div>
+                </div>
+
+                <div class="expense-summary">
+                    <div>
+                        <p>Total This Month</p>
+                        <h2 id="monthlyExpenses">₹0</h2>
+                    </div>
+                    <div>
+                        <p>Average Per Session</p>
+                        <h2 id="averageExpense">₹0</h2>
+                    </div>
+                </div>
+
+                <div id="expenseBreakdown" class="expense-breakdown">
+                    <p class="muted-text">Complete parking sessions to see expenses.</p>
+                </div>
+            </div>
+
+            <div class="panel quick-panel">
+                <p class="eyebrow">QUICK ACTION</p>
+                <h2>Manage Parking</h2>
+                <p class="quick-description">
+                    Keep track of your parking sessions and vehicle expenses.
+                </p>
+
+                <button class="secondary-action" id="quickAddBtn">
+                    + Start a Parking Session
+                </button>
+
+                <button class="secondary-action" id="exportBtn">
+                    Download Parking History
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Parking History -->
+
+        <section class="panel history-panel" id="history">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">YOUR RECORDS</p>
+                    <h2>Parking History</h2>
+                </div>
+
+                <select id="historyFilter" class="history-filter">
+                    <option value="all">All Sessions</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Active">Active</option>
+                </select>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <p class="muted-text">No parking history available.</p>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            ParkEase · Smart Parking Tracker
+        </footer>
+
+    </main>
+</div>
+
+<!-- Add / Edit Parking Modal -->
+
+<div class="modal-overlay" id="parkingModal">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">PARKING DETAILS</p>
+                <h2 id="modalTitle">New Parking Session</h2>
+            </div>
+
+            <button class="close-btn" id="closeModalBtn" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="parkingForm">
+
+            <input type="hidden" id="parkingId">
+
+            <div class="form-group">
+                <label for="vehicleName">Vehicle Name *</label>
+                <input type="text" id="vehicleName"
+                    placeholder="Example: Honda Activa" required maxlength="50">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="vehicleNumber">Registration Number *</label>
+                    <input type="text" id="vehicleNumber"
+                        placeholder="TN 47 AB 1234"
+                        required maxlength="15">
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type *</label>
+                    <select id="vehicleType" required>
+                        <option value="">Select type</option>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Scooter">Scooter</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="location">Parking Location *</label>
+                <input type="text" id="location"
+                    placeholder="Example: College Parking" required maxlength="80">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="floor">Floor / Slot Number</label>
+                    <input type="text" id="floor"
+                        placeholder="Example: B1 - A12" maxlength="30">
+                </div>
+
+                <div class="form-group">
+                    <label for="hourlyRate">Hourly Rate (₹) *</label>
+                    <input type="number" id="hourlyRate"
+                        min="0" step="0.01" placeholder="20" required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="entryDate">Entry Date *</label>
+                    <input type="date" id="entryDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="entryTime">Entry Time *</label>
+                    <input type="time" id="entryTime" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" rows="3"
+                    placeholder="Any additional parking details..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveParkingBtn">
+                    Start Parking
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Exit Parking Modal -->
+
+<div class="modal-overlay" id="exitModal">
+
+    <div class="modal exit-modal">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">COMPLETE PARKING</p>
+                <h2>End Parking Session</h2>
+            </div>
+
+            <button class="close-btn" id="closeExitModalBtn" aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="exitForm">
+
+            <input type="hidden" id="exitParkingId">
+
+            <div class="exit-details" id="exitDetails"></div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="exitDate">Exit Date *</label>
+                    <input type="date" id="exitDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="exitTime">Exit Time *</label>
+                    <input type="time" id="exitTime" required>
+                </div>
+
+            </div>
+
+            <div class="charge-preview">
+                <p>Estimated Parking Charge</p>
+                <h2 id="estimatedCharge">₹0</h2>
+                <span id="durationPreview">Duration: 0 hours</span>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelExitBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Complete Parking
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
